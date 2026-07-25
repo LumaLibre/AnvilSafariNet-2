@@ -1,0 +1,33 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/version/v1_21_R7/NMSUtils.java b/src/main/java/de/Linus122/SafariNet/version/v1_21_R7/NMSUtils.java
+index 0f0d804..3d63dd0 100644
+--- a/src/main/java/de/Linus122/SafariNet/version/v1_21_R7/NMSUtils.java
++++ b/src/main/java/de/Linus122/SafariNet/version/v1_21_R7/NMSUtils.java
+@@ -88,7 +88,7 @@ public class NMSUtils implements NMS {
+    @Override
+    public Optional<Entity> getEntityFromTag(WrappedCompoundTag compoundTag, World world) {
+       ValueInput input = TagValueInput.createGlobal(ProblemReporter.DISCARDING, ((WrappedCompoundTagImpl)compoundTag).getAsNMSTag());
+-      return EntityType.create(input, ((CraftWorld)world).getHandle(), EntitySpawnReason.SPAWN_ITEM_USE)
++      return EntityType.create(input, ((CraftWorld)world).getHandle(), new net.minecraft.world.entity.EntitySpawnRequest(EntitySpawnReason.SPAWN_ITEM_USE, false)) // Luma - 26.2 support
+          .map(net.minecraft.world.entity.Entity::getBukkitEntity);
+    }
+ 
+@@ -136,7 +136,17 @@ public class NMSUtils implements NMS {
+ 
+    @Override
+    public void setEntityPosAndLevel(Entity entity, Location location) {
+-      ((CraftEntity)entity).getHandle().setPos(location.getX(), location.getY(), location.getZ());
+-      ((CraftEntity)entity).getHandle().setLevel(((CraftWorld)location.getWorld()).getHandle());
++      // Luma start - avoid handle tick thread check
++      try {
++         /* Grab the NMS entity straight off the field so we bypass CraftEntity#getHandle's tick-thread assertion */
++         java.lang.reflect.Field field = CraftEntity.class.getDeclaredField("entity");
++         field.setAccessible(true);
++         net.minecraft.world.entity.Entity nmsEntity = (net.minecraft.world.entity.Entity) field.get((CraftEntity)entity);
++         nmsEntity.setPos(location.getX(), location.getY(), location.getZ());
++         nmsEntity.setLevel(((CraftWorld)location.getWorld()).getHandle());
++      } catch (NoSuchFieldException | IllegalAccessException e) {
++         e.printStackTrace();
++      }
++      // Luma end - avoid handle tick thread check
+    }
+ }

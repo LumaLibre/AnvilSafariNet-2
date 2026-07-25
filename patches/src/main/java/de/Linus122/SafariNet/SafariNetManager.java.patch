@@ -1,0 +1,73 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/SafariNetManager.java b/src/main/java/de/Linus122/SafariNet/SafariNetManager.java
+index 8452a01..4299aa8 100644
+--- a/src/main/java/de/Linus122/SafariNet/SafariNetManager.java
++++ b/src/main/java/de/Linus122/SafariNet/SafariNetManager.java
+@@ -81,28 +81,51 @@ public class SafariNetManager {
+       WrappedCompoundTag entityCompound = safariNet.getEntityData();
+       entityCompound.remove("UUID");
+       Main.sendDebug("Try spawning entity with tag " + entityCompound);
+-      Main.nms.getEntityFromTag(entityCompound, location.getWorld()).ifPresent(entity -> {
+-         Main.nms.setEntityPosAndLevel(entity, location);
+-         this.spawnAdapters.forEach(adapter -> adapter.onPreSpawn(entity, entityCompound));
+-         Main.nms.addEntityWithUUID(location.getWorld(), (LivingEntity)entity, SpawnReason.SPAWNER_EGG);
+-         this.spawnAdapters.forEach(adapter -> adapter.onPostSpawn(entity, entityCompound));
+-         entity.teleport(location);
++      // Luma start - Spawn entities properly
++      /* Ensure we're on the right thread */
++      Bukkit.getRegionScheduler().run(Main.getInstance(), location, (t) -> {
++         Main.nms.getEntityFromTag(entityCompound, location.getWorld()).ifPresent(entity -> {
++            /* Set entity position first */
++            Main.nms.setEntityPosAndLevel(entity, location);
++
++            /* RoseStacker whatever */
++            this.spawnAdapters.forEach(adapter -> adapter.onPreSpawn(entity, entityCompound));
++
++            /* Then, add the entity to the world on this thread. */
++            Main.nms.addEntityWithUUID(location.getWorld(), (LivingEntity) entity, SpawnReason.SPAWNER_EGG);
++
++            /* At this point, the entity could go anywhere so let's just schedule this properly. */
++            entity.getScheduler().run(Main.getInstance(), (t2) -> {
++               this.spawnAdapters.forEach(adapter -> adapter.onPostSpawn(entity, entityCompound));
++            }, null);
++         });
+       });
++      // Luma end - Spawn entities properly
+    }
+ 
+    public void loadRecipes() {
+-      Bukkit.recipeIterator().forEachRemaining(recipe -> {
+-         if (((Keyed)recipe).getKey().getNamespace().equals("safarinet")) {
+-            Bukkit.removeRecipe(((Keyed)recipe).getKey());
+-         }
+-      });
+-      Main.getPluginConfig().getSafariNetConfigs().forEach((key, safariNetConfig) -> {
+-         RecipeConfig recipeConfig = safariNetConfig.getRecipe();
+-         ShapedRecipe recipe = new ShapedRecipe(key, this.createEmptySafariNet(key));
+-         recipe.shape(recipeConfig.getShape().toArray(String[]::new));
+-         recipeConfig.getIngredients().forEach(recipe::setIngredient);
+-         Bukkit.addRecipe(recipe);
++      // Luma start - Avoid concurrent mod in recipes
++      /* Recipe registration has to happen on the global region thread */
++      Bukkit.getGlobalRegionScheduler().run(Main.getInstance(), task -> {
++         /* Collect first, remove after - removing while the iterator is live throws a ConcurrentModificationException */
++         List<NamespacedKey> toRemove = new ArrayList<>();
++         Bukkit.recipeIterator().forEachRemaining(recipe -> {
++            if (recipe instanceof Keyed keyed
++                    && keyed.getKey().getNamespace().equals("safarinet")) {
++               toRemove.add(keyed.getKey());
++            }
++         });
++         toRemove.forEach(Bukkit::removeRecipe);
++
++         Main.getPluginConfig().getSafariNetConfigs().forEach((key, cfg) -> {
++            RecipeConfig recipeConfig = cfg.getRecipe();
++            ShapedRecipe recipe = new ShapedRecipe(key, createEmptySafariNet(key));
++            recipe.shape(recipeConfig.getShape().toArray(String[]::new));
++            recipeConfig.getIngredients().forEach(recipe::setIngredient);
++            Bukkit.addRecipe(recipe);
++         });
+       });
++      // Luma end - Avoid concurrent mod in recipes
+    }
+ 
+    public void refreshKeyTypes() {

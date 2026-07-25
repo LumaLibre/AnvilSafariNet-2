@@ -1,0 +1,45 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/Hooks/HookKingdoms.java b/src/main/java/de/Linus122/SafariNet/Hooks/HookKingdoms.java
+deleted file mode 100644
+index 997b5f5..0000000
+--- a/src/main/java/de/Linus122/SafariNet/Hooks/HookKingdoms.java
++++ /dev/null
+@@ -1,39 +0,0 @@
+-package de.Linus122.SafariNet.Hooks;
+-
+-import de.Linus122.Utils.Utils;
+-import java.util.Optional;
+-import org.bukkit.Location;
+-import org.bukkit.entity.Player;
+-import org.bukkit.event.player.PlayerInteractEntityEvent;
+-import org.bukkit.event.player.PlayerInteractEvent;
+-import org.kingdoms.constants.group.model.relationships.StandardRelationAttribute;
+-import org.kingdoms.constants.land.Land;
+-import org.kingdoms.constants.player.KingdomPlayer;
+-
+-public class HookKingdoms implements IHook {
+-   @Override
+-   public Optional<String> cantCatch(PlayerInteractEntityEvent e) {
+-      return this.cantInteract(e.getPlayer(), e.getRightClicked().getLocation());
+-   }
+-
+-   @Override
+-   public Optional<String> cantRelease(PlayerInteractEvent e) {
+-      return this.cantInteract(e.getPlayer(), e.getClickedBlock().getLocation());
+-   }
+-
+-   @Override
+-   public String getPluginName() {
+-      return "Kingdoms";
+-   }
+-
+-   public Optional<String> cantInteract(Player bukkitPlayer, Location locationAt) {
+-      KingdomPlayer player = KingdomPlayer.getKingdomPlayer(bukkitPlayer);
+-      Land land = Land.getLand(locationAt);
+-      return land != null
+-            && land.getKingdom() != null
+-            && !player.isAdmin()
+-            && !StandardRelationAttribute.INTERACT.hasAttribute(player.getKingdom(), land.getKingdom())
+-         ? Optional.of(Utils.getConfigMessage("no_perms2"))
+-         : Optional.empty();
+-   }
+-}

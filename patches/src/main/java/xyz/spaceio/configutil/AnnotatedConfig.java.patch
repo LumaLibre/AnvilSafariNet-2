@@ -1,0 +1,13 @@
+diff --git a/src/main/java/xyz/spaceio/configutil/AnnotatedConfig.java b/src/main/java/xyz/spaceio/configutil/AnnotatedConfig.java
+index cf5a22c..6549125 100644
+--- a/src/main/java/xyz/spaceio/configutil/AnnotatedConfig.java
++++ b/src/main/java/xyz/spaceio/configutil/AnnotatedConfig.java
+@@ -163,7 +163,7 @@ public class AnnotatedConfig {
+                try {
+                   map.put(key, this.getField(section, Class.forName(pt.getActualTypeArguments()[1].getTypeName()), null, key));
+                } catch (ClassNotFoundException e) {
+-                  throw new RuntimeException(ex);
++                  throw new RuntimeException(e); // Luma - decompile
+                }
+             });
+             return map;

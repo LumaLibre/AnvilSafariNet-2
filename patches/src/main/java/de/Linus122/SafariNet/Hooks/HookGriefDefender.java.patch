@@ -1,0 +1,57 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/Hooks/HookGriefDefender.java b/src/main/java/de/Linus122/SafariNet/Hooks/HookGriefDefender.java
+deleted file mode 100644
+index fb2504d..0000000
+--- a/src/main/java/de/Linus122/SafariNet/Hooks/HookGriefDefender.java
++++ /dev/null
+@@ -1,51 +0,0 @@
+-package de.Linus122.SafariNet.Hooks;
+-
+-import com.griefdefender.api.GriefDefender;
+-import com.griefdefender.api.claim.Claim;
+-import com.griefdefender.api.claim.TrustTypes;
+-import de.Linus122.SafariNet.Main;
+-import de.Linus122.Utils.Utils;
+-import java.util.Optional;
+-import org.bukkit.event.player.PlayerInteractEntityEvent;
+-import org.bukkit.event.player.PlayerInteractEvent;
+-
+-public class HookGriefDefender implements IHook {
+-   @Override
+-   public Optional<String> cantCatch(PlayerInteractEntityEvent e) {
+-      if (GriefDefender.getCore().getClaimManager(e.getPlayer().getWorld().getUID()) == null) {
+-         return Optional.ofNullable(null);
+-      }
+-
+-      Claim claim = GriefDefender.getCore()
+-         .getClaimManager(e.getPlayer().getWorld().getUID())
+-         .getClaimAt(
+-            e.getRightClicked().getLocation().getBlockX(), e.getRightClicked().getLocation().getBlockY(), e.getRightClicked().getLocation().getBlockZ()
+-         );
+-      return !claim.isUserTrusted(e.getPlayer().getUniqueId(), TrustTypes.ACCESSOR) && !claim.isWilderness()
+-         ? Optional.of(Utils.getConfigMessage("no_perms2"))
+-         : Optional.ofNullable(null);
+-   }
+-
+-   @Override
+-   public Optional<String> cantRelease(PlayerInteractEvent e) {
+-      if (GriefDefender.getCore().getClaimManager(e.getPlayer().getWorld().getUID()) == null) {
+-         return Optional.ofNullable(null);
+-      }
+-
+-      Claim claim = GriefDefender.getCore()
+-         .getClaimManager(e.getPlayer().getWorld().getUID())
+-         .getClaimAt(
+-            e.getClickedBlock().getLocation().getBlockX(), e.getClickedBlock().getLocation().getBlockY(), e.getClickedBlock().getLocation().getBlockZ()
+-         );
+-      return !claim.isUserTrusted(e.getPlayer().getUniqueId(), TrustTypes.ACCESSOR)
+-            && Main.getPluginConfig().canReleaseMobsInProtectedRegions
+-            && !claim.isWilderness()
+-         ? Optional.of(Utils.getConfigMessage("no_perms2"))
+-         : Optional.ofNullable(null);
+-   }
+-
+-   @Override
+-   public String getPluginName() {
+-      return "GriefDefender";
+-   }
+-}

@@ -1,0 +1,70 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/Listeners/CaptureListener.java b/src/main/java/de/Linus122/SafariNet/Listeners/CaptureListener.java
+index 92cf899..d0b82b4 100644
+--- a/src/main/java/de/Linus122/SafariNet/Listeners/CaptureListener.java
++++ b/src/main/java/de/Linus122/SafariNet/Listeners/CaptureListener.java
+@@ -117,6 +117,7 @@ public class CaptureListener implements Listener {
+                         }
+                      }
+                   } catch (ClassNotFoundException | NoSuchMethodException | SecurityException | IllegalAccessException | IllegalArgumentException | InvocationTargetException var10) {
++                     var10.printStackTrace(); // Luma - print stack trace
+                   }
+                }
+ 
+@@ -127,20 +128,19 @@ public class CaptureListener implements Listener {
+                   return;
+                }
+ 
+-               LivingEntity entity = null;
+-               Object var15;
++               LivingEntity entity; // Luma - decompile
+                if (e.getRightClicked() instanceof EnderDragonPart) {
+-                  var15 = ((EnderDragonPart)e.getRightClicked()).getParent();
++                  entity = ((EnderDragonPart)e.getRightClicked()).getParent();
+                } else {
+                   if (!(e.getRightClicked() instanceof LivingEntity)) {
+-                     p.sendMessage(Utils.formatMessage(Main.getMessages().cant_catch));
++                     p.sendMessage(Utils.formatMessage(Main.getMessages().cant_catch)); // Luma - decompile
+                      return;
+                   }
+ 
+-                  var15 = (LivingEntity)e.getRightClicked();
++                  entity = (LivingEntity)e.getRightClicked(); // Luma - decompile
+                }
+ 
+-               if (this.containsIgnoreCase(Main.getPluginConfig().blacklistByEntityType, var15.getType().toString())) {
++               if (this.containsIgnoreCase(Main.getPluginConfig().blacklistByEntityType, entity.getType().toString())) { // Luma - decompile
+                   p.sendMessage(Utils.formatMessage(Main.getMessages().cant_catch));
+                   return;
+                }
+@@ -151,12 +151,12 @@ public class CaptureListener implements Listener {
+                   return;
+                }
+ 
+-               if (var15.getCustomName() != null && this.containsIgnoreCase(Main.getPluginConfig().blacklistByEntityName, var15.getCustomName().toUpperCase())) {
++               if (entity.getCustomName() != null && this.containsIgnoreCase(Main.getPluginConfig().blacklistByEntityName, entity.getCustomName().toUpperCase())) {
+                   p.sendMessage(Utils.formatMessage(Main.getMessages().cant_catch));
+                   return;
+                }
+ 
+-               if (var15.hasMetadata("shopkeeper") || var15.hasMetadata("PROCOSMETICS_ENTITY")) {
++               if (entity.hasMetadata("shopkeeper") || entity.hasMetadata("PROCOSMETICS_ENTITY")) {
+                   p.sendMessage(Utils.formatMessage(Main.getMessages().cant_catch));
+                   return;
+                }
+@@ -206,11 +206,11 @@ public class CaptureListener implements Listener {
+                   String.format(
+                      "Captured animal, player %s, type %s, at %s %f %f %f",
+                      e.getPlayer().getName(),
+-                     var15.getName(),
+-                     var15.getWorld().getName(),
+-                     var15.getLocation().getX(),
+-                     var15.getLocation().getY(),
+-                     var15.getLocation().getZ()
++                     entity.getName(),
++                     entity.getWorld().getName(),
++                     entity.getLocation().getX(),
++                     entity.getLocation().getY(),
++                     entity.getLocation().getZ()
+                   )
+                );
+                Utils.addCooldown(p.getPlayer().getName(), 1000L);

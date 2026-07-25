@@ -1,0 +1,43 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java b/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java
+index 8a1c9fe..ff5aa6b 100644
+--- a/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java
++++ b/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java
+@@ -28,15 +28,17 @@ public class Listeners implements Listener {
+ 
+    @EventHandler
+    public void interactAt(PlayerInteractAtEntityEvent e) {
+-      if (SafariNet.isSafariNet(e.getPlayer().getItemInHand())
+-         || Utils.hasMethod(e.getPlayer().getInventory().getClass(), "getItemInOffHand")
+-            && SafariNet.isSafariNet(e.getPlayer().getInventory().getItemInOffHand())) {
+-         if (e.getRightClicked() != null && e.getRightClicked() instanceof ItemFrame) {
++      // Luma start - rewrite double safari nets listener
++      org.bukkit.inventory.PlayerInventory inv = e.getPlayer().getInventory();
++      /* Only block the interaction when a net is held in BOTH hands, otherwise normal single-net use breaks */
++      if (SafariNet.isSafariNet(inv.getItemInMainHand()) && SafariNet.isSafariNet(inv.getItemInOffHand())) {
++         /* Item frames are exempt - players still need to be able to place nets into them */
++         if (e.getRightClicked() instanceof ItemFrame) {
+             return;
+          }
+-
+          e.setCancelled(true);
+       }
++      // Luma end - rewrite double safari nets listener
+    }
+ 
+    @EventHandler
+@@ -90,4 +92,15 @@ public class Listeners implements Listener {
+          }
+       }
+    }
++
++   // Luma start - Don't allow crafters to craft safari nets
++   /* Crafter blocks bypass the normal crafting checks, so they could mass produce nets automatically */
++   @EventHandler(ignoreCancelled = true)
++   public void onCrafterCraft(org.bukkit.event.block.CrafterCraftEvent e) {
++      ItemStack result = e.getResult();
++      if (SafariNet.isSafariNet(result)) {
++         e.setCancelled(true);
++      }
++   }
++   // Luma end - Don't allow crafters to craft safari nets
+ }

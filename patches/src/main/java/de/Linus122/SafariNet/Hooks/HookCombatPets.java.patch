@@ -1,0 +1,34 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/Hooks/HookCombatPets.java b/src/main/java/de/Linus122/SafariNet/Hooks/HookCombatPets.java
+deleted file mode 100644
+index e0386ba..0000000
+--- a/src/main/java/de/Linus122/SafariNet/Hooks/HookCombatPets.java
++++ /dev/null
+@@ -1,28 +0,0 @@
+-package de.Linus122.SafariNet.Hooks;
+-
+-import de.Linus122.Utils.Utils;
+-import java.util.Optional;
+-import org.bukkit.entity.LivingEntity;
+-import org.bukkit.event.player.PlayerInteractEntityEvent;
+-import org.bukkit.event.player.PlayerInteractEvent;
+-import su.nightexpress.combatpets.api.pet.PetEntityBridge;
+-
+-@IgnoreBypass
+-public class HookCombatPets implements IHook {
+-   @Override
+-   public Optional<String> cantCatch(PlayerInteractEntityEvent e) {
+-      return e.getRightClicked() instanceof LivingEntity && PetEntityBridge.isPet((LivingEntity)e.getRightClicked())
+-         ? Optional.of(Utils.getConfigMessage("cant_catch_pet"))
+-         : Optional.ofNullable(null);
+-   }
+-
+-   @Override
+-   public Optional<String> cantRelease(PlayerInteractEvent e) {
+-      return Optional.ofNullable(null);
+-   }
+-
+-   @Override
+-   public String getPluginName() {
+-      return "CombatPets";
+-   }
+-}

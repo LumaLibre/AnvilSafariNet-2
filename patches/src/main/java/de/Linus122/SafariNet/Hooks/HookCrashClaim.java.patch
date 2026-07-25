@@ -1,0 +1,39 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/Hooks/HookCrashClaim.java b/src/main/java/de/Linus122/SafariNet/Hooks/HookCrashClaim.java
+deleted file mode 100644
+index 77c3a92..0000000
+--- a/src/main/java/de/Linus122/SafariNet/Hooks/HookCrashClaim.java
++++ /dev/null
+@@ -1,33 +0,0 @@
+-package de.Linus122.SafariNet.Hooks;
+-
+-import de.Linus122.Utils.Utils;
+-import java.util.Optional;
+-import net.crashcraft.crashclaim.CrashClaim;
+-import net.crashcraft.crashclaim.permissions.PermissionHelper;
+-import net.crashcraft.crashclaim.permissions.PermissionRoute;
+-import org.bukkit.Bukkit;
+-import org.bukkit.event.player.PlayerInteractEntityEvent;
+-import org.bukkit.event.player.PlayerInteractEvent;
+-
+-public class HookCrashClaim implements IHook {
+-   @Override
+-   public Optional<String> cantCatch(PlayerInteractEntityEvent e) {
+-      PermissionHelper helper = ((CrashClaim)Bukkit.getPluginManager().getPlugin("CrashClaim")).getApi().getPermissionHelper();
+-      return !helper.hasPermission(e.getPlayer().getUniqueId(), e.getRightClicked().getLocation(), PermissionRoute.ENTITIES)
+-         ? Optional.of(Utils.getConfigMessage("no_perms2"))
+-         : Optional.empty();
+-   }
+-
+-   @Override
+-   public Optional<String> cantRelease(PlayerInteractEvent e) {
+-      PermissionHelper helper = ((CrashClaim)Bukkit.getPluginManager().getPlugin("CrashClaim")).getApi().getPermissionHelper();
+-      return !helper.hasPermission(e.getPlayer().getUniqueId(), e.getClickedBlock().getLocation(), PermissionRoute.ENTITIES)
+-         ? Optional.of(Utils.getConfigMessage("no_perms2"))
+-         : Optional.empty();
+-   }
+-
+-   @Override
+-   public String getPluginName() {
+-      return "CrashClaim";
+-   }
+-}

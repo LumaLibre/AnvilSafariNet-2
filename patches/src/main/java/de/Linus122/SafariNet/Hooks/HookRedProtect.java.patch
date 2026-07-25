@@ -1,0 +1,37 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/Hooks/HookRedProtect.java b/src/main/java/de/Linus122/SafariNet/Hooks/HookRedProtect.java
+deleted file mode 100644
+index ee45ca5..0000000
+--- a/src/main/java/de/Linus122/SafariNet/Hooks/HookRedProtect.java
++++ /dev/null
+@@ -1,31 +0,0 @@
+-package de.Linus122.SafariNet.Hooks;
+-
+-import br.net.fabiozumbi12.RedProtect.Bukkit.RedProtect;
+-import br.net.fabiozumbi12.RedProtect.Bukkit.Region;
+-import de.Linus122.Utils.Utils;
+-import java.util.Optional;
+-import org.bukkit.event.player.PlayerInteractEntityEvent;
+-import org.bukkit.event.player.PlayerInteractEvent;
+-
+-public class HookRedProtect implements IHook {
+-   @Override
+-   public Optional<String> cantCatch(PlayerInteractEntityEvent e) {
+-      Region region = RedProtect.get().getAPI().getRegion(e.getRightClicked().getLocation());
+-      return region != null && !region.canInteractPassives(e.getPlayer()) ? Optional.of(Utils.getConfigMessage("no_perms2")) : Optional.empty();
+-   }
+-
+-   @Override
+-   public Optional<String> cantRelease(PlayerInteractEvent e) {
+-      if (e.getClickedBlock() == null) {
+-         return Optional.empty();
+-      }
+-
+-      Region region = RedProtect.get().getAPI().getRegion(e.getClickedBlock().getLocation());
+-      return region != null && !region.canSpawnPassives(e.getPlayer()) ? Optional.of(Utils.getConfigMessage("no_perms2")) : Optional.empty();
+-   }
+-
+-   @Override
+-   public String getPluginName() {
+-      return "RedProtect";
+-   }
+-}

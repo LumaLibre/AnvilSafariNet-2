@@ -1,0 +1,65 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/Main.java b/src/main/java/de/Linus122/SafariNet/Main.java
+index ec1b438..161d029 100644
+--- a/src/main/java/de/Linus122/SafariNet/Main.java
++++ b/src/main/java/de/Linus122/SafariNet/Main.java
+@@ -4,23 +4,23 @@ import de.Linus122.SafariNet.Commands.SafariNetCommand;
+ import de.Linus122.SafariNet.Commands.SafariNetTabCompleter;
+ import de.Linus122.SafariNet.Hooks.HookBentoBox;
+ import de.Linus122.SafariNet.Hooks.HookCitizens;
+-import de.Linus122.SafariNet.Hooks.HookCombatPets;
+-import de.Linus122.SafariNet.Hooks.HookCrashClaim;
++/*import de.Linus122.SafariNet.Hooks.HookCombatPets;*/ // Luma - Unresolvable dependency
++/*import de.Linus122.SafariNet.Hooks.HookCrashClaim;*/ // Luma - Unresolvable dependency
+ import de.Linus122.SafariNet.Hooks.HookFabledSkyblock;
+-import de.Linus122.SafariNet.Hooks.HookGriefDefender;
++/*import de.Linus122.SafariNet.Hooks.HookGriefDefender;*/ // Luma - Unresolvable dependency
+ import de.Linus122.SafariNet.Hooks.HookGriefPrevention;
+ import de.Linus122.SafariNet.Hooks.HookHuskClaims;
+-import de.Linus122.SafariNet.Hooks.HookKingdoms;
++/*import de.Linus122.SafariNet.Hooks.HookKingdoms;*/ // Luma - Unresolvable dependency
+ import de.Linus122.SafariNet.Hooks.HookLands;
+ import de.Linus122.SafariNet.Hooks.HookMyPet;
+ import de.Linus122.SafariNet.Hooks.HookMythicMobs;
+ import de.Linus122.SafariNet.Hooks.HookPlotSquared;
+-import de.Linus122.SafariNet.Hooks.HookRedProtect;
++/*import de.Linus122.SafariNet.Hooks.HookRedProtect;*/ // Luma - Unresolvable dependency
+ import de.Linus122.SafariNet.Hooks.HookResidence;
+ import de.Linus122.SafariNet.Hooks.HookSimplePets;
+ import de.Linus122.SafariNet.Hooks.HookSuperiorSkyblock;
+ import de.Linus122.SafariNet.Hooks.HookTowny;
+-import de.Linus122.SafariNet.Hooks.HookTradeMe;
++/*import de.Linus122.SafariNet.Hooks.HookTradeMe;*/ // Luma - Unresolvable dependency
+ import de.Linus122.SafariNet.Hooks.HookWorldGuard;
+ import de.Linus122.SafariNet.Hooks.IHook;
+ import de.Linus122.SafariNet.Listeners.CaptureListener;
+@@ -63,15 +63,15 @@ public class Main extends JavaPlugin {
+       new HookTowny(),
+       new HookBentoBox(),
+       new HookSimplePets(),
+-      new HookCombatPets(),
++      /*new HookCombatPets(),*/ // Luma - Unresolvable dependency
+       new HookLands(),
+-      new HookGriefDefender(),
++      /*new HookGriefDefender(),*/ // Luma - Unresolvable dependency (repo.glaremasters.me down, paid plugin)
+       new HookFabledSkyblock(),
+-      new HookCrashClaim(),
+-      new HookTradeMe(),
+-      new HookKingdoms(),
++      /*new HookCrashClaim(),*/ // Luma - Unresolvable dependency
++      /*new HookTradeMe(),*/ // Luma - Unresolvable dependency
++      /*new HookKingdoms(),*/ // Luma - Unresolvable dependency
+       new HookSuperiorSkyblock(),
+-      new HookRedProtect(),
++      /*new HookRedProtect(),*/ // Luma - Unresolvable dependency
+       new HookHuskClaims()
+    };
+    private static boolean canCatchPSQ = false;
+@@ -126,7 +126,7 @@ public class Main extends JavaPlugin {
+    }
+ 
+    public void onDisable() {
+-      Bukkit.resetRecipes();
++      /*Bukkit.resetRecipes();*/ // Luma - Remove intrusive reset recipes
+    }
+ 
+    public void reload() {
