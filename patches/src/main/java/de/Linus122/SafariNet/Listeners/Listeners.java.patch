@@ -1,5 +1,5 @@
 diff --git a/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java b/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java
-index 8a1c9fe..ff5aa6b 100644
+index 8a1c9fe..e629812 100644
 --- a/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java
 +++ b/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java
 @@ -28,15 +28,17 @@ public class Listeners implements Listener {
@@ -25,10 +25,28 @@ index 8a1c9fe..ff5aa6b 100644
     }
  
     @EventHandler
-@@ -90,4 +92,15 @@ public class Listeners implements Listener {
+@@ -90,4 +92,33 @@ public class Listeners implements Listener {
           }
        }
     }
++
++   // Luma start - enforce SafariNet crafting permissions
++   @EventHandler(ignoreCancelled = true)
++   public void onCraftSafariNet(org.bukkit.event.inventory.CraftItemEvent e) {
++      if (!Main.getPluginConfig().usePermissionForCrafting || !(e.getRecipe() instanceof org.bukkit.Keyed keyedRecipe)) {
++         return;
++      }
++
++      NamespacedKey recipeKey = keyedRecipe.getKey();
++      String craftPermission = "safarinet.craft." + recipeKey.getKey();
++      if (!Main.getSafariNetManager().isValidSafariNetType(recipeKey)
++         || e.getWhoClicked().hasPermission(craftPermission)) {
++         return;
++      }
++
++      e.setResult(Result.DENY);
++   }
++   // Luma end - enforce SafariNet crafting permissions
 +
 +   // Luma start - Don't allow crafters to craft safari nets
 +   /* Crafter blocks bypass the normal crafting checks, so they could mass produce nets automatically */
