@@ -1,7 +1,16 @@
 diff --git a/src/main/java/de/Linus122/SafariNet/Listeners/CaptureListener.java b/src/main/java/de/Linus122/SafariNet/Listeners/CaptureListener.java
-index 92cf899..20d722d 100644
+index 92cf899..a849a31 100644
 --- a/src/main/java/de/Linus122/SafariNet/Listeners/CaptureListener.java
 +++ b/src/main/java/de/Linus122/SafariNet/Listeners/CaptureListener.java
+@@ -69,7 +69,7 @@ public class CaptureListener implements Listener {
+                   return;
+                }
+ 
+-               SafariNet safariNet = new SafariNet(itemInHand, true);
++               SafariNet safariNet = new SafariNet(itemInHand.asOne(), true); // Luma - don't mutate the rest of the held stack
+                if (itemInHand.getAmount() > 1 && p.getInventory().firstEmpty() == -1) {
+                   return;
+                }
 @@ -117,6 +117,7 @@ public class CaptureListener implements Listener {
                          }
                       }
