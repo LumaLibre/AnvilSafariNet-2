@@ -1,0 +1,17 @@
+diff --git a/src/main/java/de/Linus122/Utils/Utils.java b/src/main/java/de/Linus122/Utils/Utils.java
+index 5c62b07..a6edf06 100644
+--- a/src/main/java/de/Linus122/Utils/Utils.java
++++ b/src/main/java/de/Linus122/Utils/Utils.java
+@@ -31,6 +31,12 @@ public class Utils {
+    private static final Pattern rgbColor = Pattern.compile("(?<!\\\\)(&#[a-fA-F0-9]{6})");
+ 
+    public static Utils.Version getVersion() {
++      // Luma start - 26.4.1 support
++      String mcVersion = Bukkit.getMinecraftVersion();
++      if (mcVersion.equals("26.4") || mcVersion.startsWith("26.4.")) {
++         return Version.v26_2;
++      }
++      // Luma end - 26.4.1 support
+       String rVersion = "v" + Bukkit.getMinecraftVersion().replace(".", "_");
+       String finalRVersion = rVersion;
+       if (Arrays.stream(Utils.Version.values()).anyMatch(version -> version.name().equals(finalRVersion))) {
