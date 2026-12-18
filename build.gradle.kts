@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "xyz.spaceio"
-version = "2.0.0-b6-SNAPSHOT"
+version = "2.0.0-b7-SNAPSHOT"
 
 repositories {
     mavenCentral()
@@ -15,7 +15,7 @@ repositories {
     maven("https://repo.codemc.org/repository/bentoboxworld/")
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://maven.citizensnpcs.co/repo")
-    maven("https://repo.songoda.com/repository/minecraft-plugins/")
+    //maven("https://repo.songoda.com/repository/minecraft-plugins/")
     //maven("https://repo.glaremasters.me/repository/bloodshot")
     maven("https://api.modrinth.com/maven")
     maven("https://mvn.lumine.io/repository/maven-public/")
@@ -54,7 +54,7 @@ dependencies {
     compileOnly("com.github.GriefPrevention:GriefPrevention:16.18.2")
     compileOnly("net.citizensnpcs:citizens-main:2.0.41-SNAPSHOT") { isTransitive = false }
     //compileOnly("net.crashcraft:CrashClaim")
-    compileOnly("com.songoda:FabledSkyBlock:4.2.0-SNAPSHOT") { isTransitive = false }
+    //compileOnly("com.songoda:FabledSkyBlock:4.2.0-SNAPSHOT") { isTransitive = false }
     //compileOnly("com.griefdefender:api:2.1.0-SNAPSHOT") { isTransitive = false }
     //compileOnly("com.github.cryptomorin:kingdoms:1.17.26")
     compileOnly("com.github.angeschossen:LandsAPI:7.24.1")
@@ -80,7 +80,7 @@ dependencies {
 
 anvil {
     vineflowerVersion = "1.12.0"
-    inputJar = layout.projectDirectory.file("sources/SafariNet-2.0.0-b6-SNAPSHOT.jar")
+    inputJar = layout.projectDirectory.file("sources/SafariNet-2.0.0-b7-SNAPSHOT.jar")
     sourcePackage("de/Linus122", ".")
     sourcePackage("xyz/spaceio", ".")
     sourcePackage("webapi", ".")

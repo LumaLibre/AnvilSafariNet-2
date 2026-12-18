@@ -1,31 +1,30 @@
 diff --git a/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java b/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java
-index 8a1c9fe..e629812 100644
+index 7056299..cdfe4dc 100644
 --- a/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java
 +++ b/src/main/java/de/Linus122/SafariNet/Listeners/Listeners.java
-@@ -28,15 +28,17 @@ public class Listeners implements Listener {
+@@ -23,6 +23,21 @@ import org.bukkit.inventory.meta.ItemMeta;
+ public class Listeners implements Listener {
+    private Map<UUID, Boolean> timerRunning = new HashMap<>();
  
-    @EventHandler
-    public void interactAt(PlayerInteractAtEntityEvent e) {
--      if (SafariNet.isSafariNet(e.getPlayer().getItemInHand())
--         || Utils.hasMethod(e.getPlayer().getInventory().getClass(), "getItemInOffHand")
--            && SafariNet.isSafariNet(e.getPlayer().getInventory().getItemInOffHand())) {
--         if (e.getRightClicked() != null && e.getRightClicked() instanceof ItemFrame) {
-+      // Luma start - rewrite double safari nets listener
++   // Luma start - double safari nets listener (upstream removed interactAt in b7)
++   @EventHandler
++   public void interactAt(org.bukkit.event.player.PlayerInteractAtEntityEvent e) {
 +      org.bukkit.inventory.PlayerInventory inv = e.getPlayer().getInventory();
 +      /* Only block the interaction when a net is held in BOTH hands, otherwise normal single-net use breaks */
 +      if (SafariNet.isSafariNet(inv.getItemInMainHand()) && SafariNet.isSafariNet(inv.getItemInOffHand())) {
 +         /* Item frames are exempt - players still need to be able to place nets into them */
-+         if (e.getRightClicked() instanceof ItemFrame) {
-             return;
-          }
--
-          e.setCancelled(true);
-       }
-+      // Luma end - rewrite double safari nets listener
-    }
- 
++         if (e.getRightClicked() instanceof org.bukkit.entity.ItemFrame) {
++            return;
++         }
++         e.setCancelled(true);
++      }
++   }
++   // Luma end - double safari nets listener
++
     @EventHandler
-@@ -90,4 +92,33 @@ public class Listeners implements Listener {
+    public void onJoin(PlayerJoinEvent event) {
+       try {
+@@ -74,4 +89,33 @@ public class Listeners implements Listener {
           }
        }
     }

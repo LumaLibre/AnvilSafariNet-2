@@ -1,13 +1,42 @@
 diff --git a/src/main/java/de/Linus122/SafariNet/Hooks/HookFabledSkyblock.java b/src/main/java/de/Linus122/SafariNet/Hooks/HookFabledSkyblock.java
-index eae8ae4..51b05d3 100644
+deleted file mode 100644
+index eae8ae4..0000000
 --- a/src/main/java/de/Linus122/SafariNet/Hooks/HookFabledSkyblock.java
-+++ b/src/main/java/de/Linus122/SafariNet/Hooks/HookFabledSkyblock.java
-@@ -17,7 +17,7 @@ public class HookFabledSkyblock implements IHook {
-       SkyBlock skyblock = (SkyBlock)Bukkit.getPluginManager().getPlugin("FabledSkyBlock");
-       Island islandAtLocation = skyblock.getIslandManager().getIslandAtLocation(e.getRightClicked().getLocation());
-       if (islandAtLocation != null && islandAtLocation.getRole(e.getPlayer()) != null) {
++++ /dev/null
+@@ -1,36 +0,0 @@
+-package de.Linus122.SafariNet.Hooks;
+-
+-import com.songoda.skyblock.SkyBlock;
+-import com.songoda.skyblock.island.Island;
+-import com.songoda.skyblock.island.IslandRole;
+-import de.Linus122.Utils.Utils;
+-import java.util.Optional;
+-import org.bukkit.Bukkit;
+-import org.bukkit.event.player.PlayerInteractEntityEvent;
+-import org.bukkit.event.player.PlayerInteractEvent;
+-
+-public class HookFabledSkyblock implements IHook {
+-   final String pluginName = "FabledSkyBlock";
+-
+-   @Override
+-   public Optional<String> cantCatch(PlayerInteractEntityEvent e) {
+-      SkyBlock skyblock = (SkyBlock)Bukkit.getPluginManager().getPlugin("FabledSkyBlock");
+-      Island islandAtLocation = skyblock.getIslandManager().getIslandAtLocation(e.getRightClicked().getLocation());
+-      if (islandAtLocation != null && islandAtLocation.getRole(e.getPlayer()) != null) {
 -         boolean canCatch = islandAtLocation.getRole(e.getPlayer()) != IslandRole.Visitor || e.getPlayer().isOp();
-+         boolean canCatch = islandAtLocation.getRole(e.getPlayer()) != IslandRole.VISITOR || e.getPlayer().isOp(); // Luma - update fabled skyblock
-          return !canCatch ? Optional.of(Utils.getConfigMessage("no_perms2")) : Optional.empty();
-       } else {
-          return Optional.empty();
+-         return !canCatch ? Optional.of(Utils.getConfigMessage("no_perms2")) : Optional.empty();
+-      } else {
+-         return Optional.empty();
+-      }
+-   }
+-
+-   @Override
+-   public Optional<String> cantRelease(PlayerInteractEvent e) {
+-      return Optional.empty();
+-   }
+-
+-   @Override
+-   public String getPluginName() {
+-      return "FabledSkyBlock";
+-   }
+-}

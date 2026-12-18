@@ -42,5 +42,6 @@ bin/
 ### Mac OS ###
 .DS_Store
 
-sources/
-src/
+/sources/
+/src/
+/.patch-rejects/

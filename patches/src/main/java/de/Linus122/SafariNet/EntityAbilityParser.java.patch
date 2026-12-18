@@ -1,0 +1,22 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/EntityAbilityParser.java b/src/main/java/de/Linus122/SafariNet/EntityAbilityParser.java
+index d6a8e39..1519668 100644
+--- a/src/main/java/de/Linus122/SafariNet/EntityAbilityParser.java
++++ b/src/main/java/de/Linus122/SafariNet/EntityAbilityParser.java
+@@ -17,7 +17,7 @@ import java.util.List;
+ import java.util.UUID;
+ import java.util.logging.Level;
+ import java.util.stream.Collectors;
+-import org.apache.commons.lang.StringUtils;
++import org.apache.commons.lang3.StringUtils; // Luma - commons-lang 2 is no longer on the server classpath, use lang3
+ import org.bukkit.Bukkit;
+ import org.bukkit.Material;
+ import org.bukkit.OfflinePlayer;
+@@ -313,7 +313,7 @@ public class EntityAbilityParser {
+          }
+          case "capitalize": {
+             String s = element.getAsString().replace("_", " ");
+-            return StringUtils.capitaliseAllWords(s);
++            return org.apache.commons.lang3.text.WordUtils.capitalize(s); // Luma - commons-lang 2 is no longer on the server classpath, use lang3
+          }
+          case "getvalue":
+             if (element.getAsString().contains(":")) {

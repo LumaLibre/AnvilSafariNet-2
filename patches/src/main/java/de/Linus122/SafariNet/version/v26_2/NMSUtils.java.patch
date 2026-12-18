@@ -1,0 +1,24 @@
+diff --git a/src/main/java/de/Linus122/SafariNet/version/v26_2/NMSUtils.java b/src/main/java/de/Linus122/SafariNet/version/v26_2/NMSUtils.java
+index 444fb6b..0448666 100644
+--- a/src/main/java/de/Linus122/SafariNet/version/v26_2/NMSUtils.java
++++ b/src/main/java/de/Linus122/SafariNet/version/v26_2/NMSUtils.java
+@@ -134,7 +134,17 @@ public class NMSUtils implements NMS {
+ 
+    @Override
+    public void setEntityPosAndLevel(Entity entity, Location location) {
+-      ((CraftEntity)entity).getHandle().setPos(location.getX(), location.getY(), location.getZ());
+-      ((CraftEntity)entity).getHandle().setLevel(((CraftWorld)location.getWorld()).getHandle());
++      // Luma start - avoid handle tick thread check
++      try {
++         /* Grab the NMS entity straight off the field so we bypass CraftEntity#getHandle's tick-thread assertion */
++         java.lang.reflect.Field field = CraftEntity.class.getDeclaredField("entity");
++         field.setAccessible(true);
++         net.minecraft.world.entity.Entity nmsEntity = (net.minecraft.world.entity.Entity) field.get((CraftEntity)entity);
++         nmsEntity.setPos(location.getX(), location.getY(), location.getZ());
++         nmsEntity.setLevel(((CraftWorld)location.getWorld()).getHandle());
++      } catch (NoSuchFieldException | IllegalAccessException e) {
++         e.printStackTrace();
++      }
++      // Luma end - avoid handle tick thread check
+    }
+ }
